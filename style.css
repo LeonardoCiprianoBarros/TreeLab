@@ -1,0 +1,233 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f6f4;
+  color: #17332a;
+  font: 16px/1.6 system-ui,sans-serif;
+}
+
+header {
+  background: #10392d;
+  color: white;
+  padding: 36px max(5vw,20px);
+}
+
+header h1 {
+  font-size: 48px;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+header p {
+  margin: 0;
+  color: #c6e6d8;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+button,select {
+  font: inherit;
+  border: 1px solid #a4b9ae;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: white;
+  color: #17332a;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e1eee7;
+}
+
+button[aria-pressed=true],.primary {
+  background: #176345;
+  color: white;
+  border-color: #176345;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+button:focus-visible,select:focus-visible {
+  outline: 3px solid #b66b00;
+  outline-offset: 3px;
+}
+
+section {
+  background: white;
+  border: 1px solid #d8e2dc;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+h2,h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 14px;
+}
+
+.tile {
+  background: #edf5f0;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.tile h3 {
+  margin-top: 0;
+}
+
+.formula {
+  font-size: 1.25rem;
+  font-weight: bold;
+  background: #e5f2ea;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  display: block;
+  background: #f8faf9;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.feedback {
+  background: #edf5f0;
+  padding: 14px;
+  border-left: 4px solid #176345;
+  margin: 12px 0;
+}
+
+footer {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 24px 30px;
+  color: #526b60;
+  font-size: 14px;
+}
+
+a {
+  color: #176345;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+/* Estilos compartilhados */
+input {font:inherit; border:1px solid #a4b9ae; border-radius:8px; padding:10px 12px; width:120px; color:inherit;}
+input:focus-visible,.tree-scroll:focus-visible {outline:3px solid #b66b00;outline-offset:3px;}
+button.primary:hover,button[aria-pressed=true]:hover {background:#10392d;color:white;}
+.tree-scroll {overflow-x:auto;max-width:100%;}
+.hint {font-size:.9rem;color:#526b60;}
+table {border-collapse:collapse;width:100%;font-size:.95rem;}
+th,td {padding:8px 12px;text-align:left;border-bottom:1px solid #d8e2dc;}
+th {background:#edf5f0;}
+@media(max-width:520px){main{padding:12px}section{padding:16px}.grid{grid-template-columns:1fr}header h1{font-size:40px}.controls{gap:8px}}
+
+/* Teoria e visualização das rotações */
+.rotation-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;}
+.rotation-card {display:flex;flex-direction:column;align-items:flex-start;}
+.rotation-card h4 {margin:0;font-size:1.05rem;}
+.rotation-card p {margin:6px 0;}
+.rotation-card button {margin-top:auto;}
+.rotation-card svg {margin:10px 0;max-height:190px;}
+.rotation-stage {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#edf5f0;border-radius:8px;padding:12px;}
+#rotation-status {font-weight:600;}
+#rotation-status.unbalanced {color:#a52828;}
+.legend-up {color:#145ca4;font-weight:600;}
+.legend-down {color:#a04a09;font-weight:600;}
+.rotation-moves {font-size:.95rem;margin:12px 0;}
+.rotation-moves ul {margin:4px 0;padding-left:22px;}
+#tree {max-height:440px;}
+@media(max-width:650px){.rotation-grid{grid-template-columns:1fr;}.rotation-card svg{max-height:220px;}}
+
+/* Demonstração matemática: somente no módulo Visualizar. */
+#view #guided-calculation {background:#edf5f0;border:1px solid #d8e2dc;border-radius:10px;padding:16px;margin:12px 0;}
+#view #guided-calculation h3 {margin:0 0 12px;font-size:1.1rem;}
+#view .guided-heights {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+#view .guided-heights > div {display:flex;flex-direction:column;text-align:center;background:white;border:1px solid #d8e2dc;border-radius:8px;padding:12px;}
+#view .guided-heights strong {font-size:1.6rem;}
+#view .guided-heights small {color:#526b60;}
+#view .guided-equation {display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 0 0;}
+#view .guided-equation strong {font-size:1.35rem;}
+#view .guided-ok {color:#176345;font-weight:600;}
+#view .guided-bad {color:#a52828;font-weight:600;}
+
+/* Praticar: estilos exclusivos do módulo. */
+#practice .practice-progress {display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin:12px 0;}
+#practice progress {accent-color:#176345;width:min(100%,220px);height:12px;}
+#practice .practice-topic {font-weight:600;color:#176345;font-size:.95rem;margin-bottom:4px;}
+#practice #question {margin-top:4px;}
+#practice #quiztree {max-height:420px;}
+#practice .practice-answers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+#practice .practice-answers button {text-align:left;min-height:52px;white-space:normal;overflow-wrap:anywhere;}
+#practice .practice-answers button:disabled {opacity:1;color:#526b60;background:#f8faf9;cursor:default;}
+#practice .practice-answers .answer-correct:disabled {background:#e5f2ea;border:2px solid #176345;color:#10392d;}
+#practice .practice-answers .answer-wrong:disabled {background:#fff0ee;border:2px solid #a52828;color:#842020;}
+#practice .practice-wrong {border-left-color:#a52828;background:#fff0ee;}
+#practice #quiz-calculation {background:#f3f6f4;border-radius:8px;padding:12px;font-weight:600;margin:12px 0;overflow-wrap:anywhere;}
+#practice #restart-quiz {margin-top:12px;}
+@media(max-width:600px){#practice .practice-answers {grid-template-columns:1fr;}}
+
+
+/* Altura e regra de transferência em Aprender; demonstração em Visualizar */
+#learn .learn-detail{margin:26px 0;padding:18px;border:1px solid #d8e2dc;border-radius:12px;background:#fff}
+#learn .learn-detail h3{margin-top:0}
+#learn .learn-height-steps p{padding:10px 0;border-bottom:1px solid #d8e2dc;margin:0}
+#learn .learn-height-steps p:last-child{border-bottom:0}
+#learn .learn-equation{font-weight:600;display:inline-block;margin-top:5px;overflow-wrap:anywhere}
+#view .learn-transfer-stage{background:#f8faf9;border-radius:10px;padding:10px;margin-top:14px}
+#view .learn-transfer-phase{text-align:center;font-weight:700;margin:0}
+#view #transfer-tree{max-height:390px;margin:6px 0;background:transparent}
+#view .learn-transfer-dot{display:inline-block;width:12px;height:12px;background:#1768ac;border-radius:50%;vertical-align:middle;margin-right:4px}
+#learn .learn-transfer-table{overflow-x:auto}
+#learn .learn-transfer-table table{width:100%;border-collapse:collapse}
+#learn .learn-transfer-table th,#learn .learn-transfer-table td{text-align:left;padding:10px;border-bottom:1px solid #d8e2dc;vertical-align:top}
+#learn .learn-transfer-table thead{background:#edf5f0}
+@media(max-width:520px){#learn .learn-detail{padding:12px}#learn .learn-detail .formula{font-size:1rem}}
+
+
+#view #case {max-width:100%;}
+
+/* Cálculos dos dois cenários complementares, sem afetar os demais. */
+#view #transfer-calculation{background:#edf5f0;border:1px solid #d8e2dc;border-radius:10px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+#view #transfer-calculation h3{margin:0 0 12px;font-size:1.1rem}
+#view #transfer-calculation p:last-child{margin-bottom:0}
+#view #transfer-tree{max-height:430px}

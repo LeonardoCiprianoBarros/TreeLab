@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TreeLab — Árvores AVL</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <header>
+   <div>
+    ESTRUTURAS DE DADOS / LABORATÓRIO DIGITAL
+   </div>
+   <h1>
+    TreeLab
+   </h1>
+   <p>
+    Entenda o equilíbrio. Visualize as rotações. Pratique.
+   </p>
+  </header>
+  <main>
+   <nav aria-label="Módulos">
+    <button aria-pressed="true" data-tab="learn">
+     01 Aprender
+    </button>
+    <button aria-pressed="false" data-tab="view">
+     02 Visualizar
+    </button>
+    <button aria-pressed="false" data-tab="practice">
+     03 Praticar
+    </button>
+   </nav>
+   <section id="learn">
+    <h2>
+     O que é uma árvore AVL?
+    </h2>
+    <p>
+     Uma AVL é uma árvore binária de busca que mantém a diferença de altura entre as subárvores esquerda e direita de cada nó em, no máximo, uma unidade.
+    </p>
+    <div class="grid">
+     <div class="tile">
+      <h3>
+       Árvore binária de busca
+      </h3>
+      Valores menores ficam à esquerda; maiores, à direita. Neste laboratório usamos chaves distintas.
+     </div>
+     <div class="tile">
+      <h3>
+       Altura
+      </h3>
+      Adotamos altura −1 para uma subárvore vazia e 0 para uma folha. A altura de um nó é 1 + a maior altura de seus filhos.
+     </div>
+     <div class="tile">
+      <h3>
+       Balanceamento
+      </h3>
+      Um nó está equilibrado quando seu fator é −1, 0 ou +1. Todos os nós devem satisfazer essa condição.
+     </div>
+    </div>
+    <div class="learn-detail" id="learn-height">
+      <h3>Como calcular a altura de um nó?</h3>
+      <p>A altura de um nó é o número de arestas do maior caminho desse nó até uma folha.</p>
+      <div class="tile">Subárvore vazia: altura −1.<br>Nó folha: altura 0.<br>Demais nós: 1 + a maior altura entre seus filhos.</div>
+      <svg role="img" aria-label="Raiz 30 de altura 2, filho esquerdo 20 de altura 1, filho direito 40 de altura 0 e filho esquerdo de 20 igual a 10, de altura 0. O maior caminho tem duas arestas: 30, 20, 10." viewBox="0 0 500 290">
+        <path d="M250 40 L140 135 L65 230" stroke="#1768ac" stroke-width="3.5" fill="none"/>
+        <path d="M250 40 L360 135" stroke="#81978b" stroke-width="2.5" fill="none"/>
+        <g fill="#176345"><circle cx="250" cy="40" r="25"/><circle cx="140" cy="135" r="25"/><circle cx="360" cy="135" r="25"/><circle cx="65" cy="230" r="25"/></g>
+        <g fill="white" font-size="17" font-weight="bold" text-anchor="middle"><text x="250" y="46">30</text><text x="140" y="141">20</text><text x="360" y="141">40</text><text x="65" y="236">10</text></g>
+        <g fill="#17332a" font-size="14" font-weight="600"><text x="284" y="45">H = 2</text><text x="174" y="140">H = 1</text><text x="394" y="140">H = 0</text><text x="99" y="235">H = 0</text></g>
+        <g fill="#1768ac" font-size="13"><text x="135" y="75">1ª aresta</text><text x="20" y="169">2ª aresta</text></g>
+      </svg>
+      <p class="hint">O caminho azul (30 → 20 → 10) é o maior caminho da raiz até uma folha.</p>
+      <div class="formula">H(n) = 1 + máx(H(esquerda), H(direita))</div>
+      <div class="learn-height-steps">
+        <p><strong>Nós 10 e 40 — folhas:</strong> não possuem filhos; as duas subárvores têm altura −1.<br><span class="learn-equation">H(10) = H(40) = 1 + máx(−1, −1) = 0</span></p>
+        <p><strong>Nó 20:</strong> seu filho esquerdo tem altura 0 e a subárvore direita está vazia.<br><span class="learn-equation">H(20) = 1 + máx(0, −1) = 1</span></p>
+        <p><strong>Nó 30 — raiz:</strong> a subárvore esquerda tem altura 1 e a direita, altura 0.<br><span class="learn-equation">H(30) = 1 + máx(1, 0) = 2</span></p>
+      </div>
+      <p class="hint">Calculamos as alturas de baixo para cima, começando pelas folhas.</p>
+    </div>
+    <h3>
+     Fator de balanceamento
+    </h3>
+    <div class="formula">
+     FB = altura(esquerda) − altura(direita)
+    </div>
+    <svg aria-label="Raiz 20 com filhos 10 e 30; todos têm fator zero" id="intro" role="img" viewBox="0 0 600 240">
+    </svg>
+    <p>
+     Na árvore acima, as duas subárvores da raiz têm altura 0. Logo, FB(20) = 0 − 0 = 0.
+    </p>
+    <h3>
+     Por que realizar rotações?
+    </h3>
+    <p>
+     Rotações reorganizam os vínculos entre os nós sem alterar a ordem de busca. Assim, a árvore AVL mantém busca e inserção em O(log n).
+    </p>
+    <h3>Como escolher a rotação?</h3>
+    <p>Depois de inserir uma chave, verifique os fatores de balanceamento dos ancestrais de baixo para cima. O primeiro nó com FB +2 ou −2 precisa ser reequilibrado. O FB do filho mais alto indica qual rotação usar.</p>
+    <div class="rotation-grid">
+      <article class="tile rotation-card">
+        <h4>LL — Rotação simples à direita</h4>
+        <svg id="learn-ll" role="img" viewBox="0 0 600 300"></svg>
+        <p><strong>Quando:</strong> o FB do nó desbalanceado é +2 e o FB de seu filho esquerdo é maior ou igual a 0.</p>
+        <p><strong>Exemplo:</strong> Na sequência 30, 20, 10, o nó desbalanceado é o 30 (FB = +2) e seu filho esquerdo é o 20 (FB = +1). Realizamos uma rotação à direita no nó 30. O nó 20 sobe e o 30 passa a ser seu filho direito.</p>
+        <button data-rotation="0">Visualizar caso LL →</button>
+      </article>
+      <article class="tile rotation-card">
+        <h4>RR — Rotação simples à esquerda</h4>
+        <svg id="learn-rr" role="img" viewBox="0 0 600 300"></svg>
+        <p><strong>Quando:</strong> o FB do nó desbalanceado é −2 e o FB de seu filho direito é menor ou igual a 0.</p>
+        <p><strong>Exemplo:</strong> Na sequência 10, 20, 30, o nó desbalanceado é o 10 (FB = −2) e seu filho direito é o 20 (FB = −1). Realizamos uma rotação à esquerda no nó 10. O nó 20 sobe e o 10 passa a ser seu filho esquerdo.</p>
+        <button data-rotation="1">Visualizar caso RR →</button>
+      </article>
+      <article class="tile rotation-card">
+        <h4>LR — Rotação dupla esquerda-direita</h4>
+        <svg id="learn-lr" role="img" viewBox="0 0 600 300"></svg>
+        <p><strong>Quando:</strong> o FB do nó desbalanceado é +2 e o FB de seu filho esquerdo é −1.</p>
+        <p><strong>Exemplo:</strong> Na sequência 30, 10, 20, o nó desbalanceado é o 30 (FB = +2) e seu filho esquerdo é o 10 (FB = −1). Realizamos uma rotação à esquerda no nó 10 e, posteriormente, uma rotação à direita no nó 30.</p>
+        <button data-rotation="2">Visualizar caso LR →</button>
+      </article>
+      <article class="tile rotation-card">
+        <h4>RL — Rotação dupla direita-esquerda</h4>
+        <svg id="learn-rl" role="img" viewBox="0 0 600 300"></svg>
+        <p><strong>Quando:</strong> o FB do nó desbalanceado é −2 e o FB de seu filho direito é +1.</p>
+        <p><strong>Exemplo:</strong> Na sequência 10, 30, 20, o nó desbalanceado é o 10 (FB = −2) e seu filho direito é o 30 (FB = +1). Realizamos uma rotação à direita no nó 30 e, posteriormente, uma rotação à esquerda no nó 10.</p>
+        <button data-rotation="3">Visualizar caso RL →</button>
+      </article>
+    </div>
+    <div class="learn-detail" id="learn-transfer">
+      <h3>O que acontece com as subárvores?</h3>
+      <p>Durante uma rotação, algumas conexões precisam ser reorganizadas para preservar a ordem de busca.</p>
+      <h4>Regra geral</h4>
+      <div class="learn-transfer-table"><table><thead><tr><th scope="col">Rotação</th><th scope="col">Subárvore transferida</th></tr></thead><tbody><tr><th scope="row">À direita</th><td>A subárvore direita do filho esquerdo passa para a esquerda da antiga raiz.</td></tr><tr><th scope="row">À esquerda</th><td>A subárvore esquerda do filho direito passa para a direita da antiga raiz.</td></tr></tbody></table></div>
+      <button type="button" id="open-transfer">Visualizar transferência de subárvores →</button>
+      <p class="hint">Os nomes LL, RR, LR e RL descrevem o caminho do desequilíbrio, não o sentido da primeira rotação.</p>
+    </div>
+    <button class="primary" id="open-rotations">
+     Explorar as rotações
+    </button>
+   </section>
+   <section hidden="" id="view">
+    <h2>
+     Rotações passo a passo
+    </h2>
+    <label for="case">
+     Escolha um cenário:
+    </label>
+    <select id="case">
+     <optgroup label="Casos de rotação">
+     <option value="0">
+      LL — simples à direita
+     </option>
+     <option value="1">
+      RR — simples à esquerda
+     </option>
+     <option value="2">
+      LR — esquerda, depois direita
+     </option>
+     <option value="3">
+      RL — direita, depois esquerda
+     </option>
+     </optgroup>
+     <optgroup label="Exemplos complementares">
+      <option value="transfer-right">Transferência de subárvore — Rotação à direita</option>
+      <option value="transfer-left">Transferência de subárvore — Rotação à esquerda</option>
+     </optgroup>
+    </select>
+    <div id="guided-scenario">
+    <p id="sequence">
+    </p>
+    <div class="rotation-stage">
+      <strong id="rotation-phase"></strong>
+      <span id="rotation-status"></span>
+    </div>
+    <p class="hint" id="rotation-legend"><span class="legend-up">Seta azul: sentido da próxima rotação no nó indicado.</span> Vermelho: FB fora do intervalo −1 a +1. Contorno azul: nó em análise. Cinza: FB ainda não calculado. Clique em Girar para executar a operação.</p>
+    <svg id="tree" role="img" viewBox="0 0 600 310">
+    </svg>
+    <div id="guided-calculation" aria-live="polite" aria-atomic="true"></div>
+    <div aria-live="polite" class="feedback" id="explanation">
+    </div>
+    <div id="rotation-moves" class="rotation-moves" aria-live="polite"></div>
+    <div class="controls">
+     <button id="prev">
+      Anterior
+     </button>
+     <button class="primary" id="next">
+      Próxima etapa
+     </button>
+     <button id="reset">
+      Reiniciar
+     </button>
+     <span id="counter">
+     </span>
+    </div>
+    </div>
+    <div id="transfer-scenario" hidden>
+      <h3>Transferência de subárvores</h3>
+      <p>Observe a subárvore destacada em azul e acompanhe a mudança de sua ligação durante a rotação.</p>
+      <div class="learn-transfer-stage">
+        <p id="transfer-phase" class="learn-transfer-phase" aria-live="polite">Identificação do desequilíbrio</p>
+        <svg id="transfer-tree" role="img" viewBox="0 0 560 350"></svg>
+        <p class="hint"><span class="learn-transfer-dot" aria-hidden="true"></span> Azul: subárvore de raiz 40 e seta da operação. Vermelho: nó desbalanceado. Os rótulos FB indicam os fatores de balanceamento.</p>
+      </div>
+      <div id="transfer-calculation" aria-live="polite" aria-atomic="true"></div>
+      <div id="transfer-explanation" class="feedback" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" id="transfer-prev">Anterior</button>
+        <button type="button" class="primary" id="transfer-run">Próxima etapa</button>
+        <button type="button" id="transfer-reset">Reiniciar</button>
+        <span id="transfer-counter" aria-live="polite"></span>
+      </div>
+    </div>
+   </section>
+   <section hidden id="practice">
+    <h2>Pratique seu conhecimento</h2>
+    <p>Resolva 10 desafios de altura, fator de balanceamento e rotações. Observe a árvore e escolha uma resposta. Após responder, confira a explicação matemática.</p>
+    <div class="practice-progress"><span id="score"></span><progress id="quiz-progress" value="0" max="10" aria-label="Questões respondidas"></progress></div>
+    <div id="quiz-content">
+      <p id="quiz-topic" class="practice-topic"></p>
+      <h3 id="question" tabindex="-1"></h3>
+      <p id="quiz-note" class="hint">As cores e os fatores serão revelados após a resposta.</p>
+      <svg id="quiztree" role="img" viewBox="0 0 600 310"></svg>
+      <div id="answers" class="practice-answers" role="group" aria-label="Alternativas"></div>
+      <div aria-live="polite" class="feedback" id="result">Escolha uma resposta para receber feedback.</div>
+      <div id="quiz-calculation" hidden></div>
+      <button class="primary" disabled id="nextq">Próxima questão</button>
+    </div>
+    <div id="quiz-summary" hidden aria-live="polite"></div>
+    <button id="restart-quiz">Reiniciar prática</button>
+   </section>
+  </main>
+  <footer>
+   TreeLab • Recurso Educacional Aberto • Leonardo Barros<br>
+   Conteúdo educacional: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license">CC BY 4.0</a>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>
