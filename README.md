@@ -38,11 +38,3 @@ O licenciamento adotado é CC BY 4.0 para textos didáticos, exemplos, questões
 Atribuição sugerida: *TreeLab — Laboratório Interativo de Árvores AVL*, Leonardo Barros, 2026, CC BY 4.0. Ao republicar, acrescente o endereço de origem e indique eventuais alterações.
 
 Antes de publicar, confirme a titularidade e a autorização de licenciamento dos materiais. Não é necessário inserir dados pessoais de contato.
-
-## Avaliação e limitações
-
-O projeto oferece exemplos guiados e questões fixas; não inclui inserção livre de valores ou remoção de nós. Os testes técnicos relatados durante o desenvolvimento não constituem uma avaliação de eficácia pedagógica. Não foi realizada avaliação formal com estudantes. A compatibilidade em diferentes dispositivos físicos ainda deve ser verificada.
-
-## Publicação no GitHub Pages
-
-Crie um repositório público, envie os arquivos desta pasta para a raiz do repositório e configure Settings → Pages → Deploy from a branch → main → /(root). Salve e confira o endereço exibido pelo GitHub após a publicação. O site ainda não foi publicado por este pacote.
