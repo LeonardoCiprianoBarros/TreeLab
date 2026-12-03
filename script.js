@@ -263,12 +263,6 @@ document.querySelectorAll('[data-rotation]').forEach(button=>button.addEventList
 // As árvores não são as mesmas das demonstrações guiadas.
 const rotations = ['Rotação simples à direita', 'Rotação simples à esquerda', 'Rotação à esquerda no filho, depois à direita no nó desbalanceado', 'Rotação à direita no filho, depois à esquerda no nó desbalanceado'];
 const questions = [
-  {topic:'Altura', tree:N(45,N(25),N(65)), target:25,
-    q:'Qual é a altura do nó 25?', a:['−1','0','1','2'], correct:1,
-    why:'O nó 25 é uma folha. Suas subárvores são vazias e têm altura −1.', math:'H(25) = 1 + máx(−1, −1) = 0'},
-  {topic:'Altura', tree:N(50,N(30,N(20)),N(70)), target:50,
-    q:'Qual é a altura do nó 50?', a:['1','3','0','2'], correct:3,
-    why:'O caminho mais longo de 50 até uma folha tem duas arestas. A altura da subárvore esquerda é 1 e a da direita é 0.', math:'H(50) = 1 + máx(1, 0) = 2'},
   {topic:'Fator de balanceamento', tree:N(60,N(40,N(25)),N(80)), target:60,
     q:'Qual é o fator de balanceamento do nó 60?', a:['+1','−1','+2','0'], correct:0,
     why:'A subárvore esquerda tem altura 1 e a direita tem altura 0. O nó está balanceado.', math:'FB(60) = 1 − 0 = +1'},
@@ -369,7 +363,6 @@ $('nextq').addEventListener('click',()=>{
 $('restart-quiz').addEventListener('click',()=>{qi=0;answers=[];quiz();$('question').focus();});
 
 // 7. Inicialização da aplicação
- draw('intro', balanced);
  render();
  quiz();
 
