@@ -58,38 +58,166 @@
       Um nó está equilibrado quando seu fator é −1, 0 ou +1. Todos os nós devem satisfazer essa condição.
      </div>
     </div>
-    <div class="learn-detail" id="learn-height">
-      <h3>Como calcular a altura de um nó?</h3>
-      <p>A altura de um nó é o número de arestas do maior caminho desse nó até uma folha.</p>
-      <div class="tile">Subárvore vazia: altura −1.<br>Nó folha: altura 0.<br>Demais nós: 1 + a maior altura entre seus filhos.</div>
-      <svg role="img" aria-label="Raiz 30 de altura 2, filho esquerdo 20 de altura 1, filho direito 40 de altura 0 e filho esquerdo de 20 igual a 10, de altura 0. O maior caminho tem duas arestas: 30, 20, 10." viewBox="0 0 500 290">
-        <path d="M250 40 L140 135 L65 230" stroke="#1768ac" stroke-width="3.5" fill="none"/>
-        <path d="M250 40 L360 135" stroke="#81978b" stroke-width="2.5" fill="none"/>
-        <g fill="#176345"><circle cx="250" cy="40" r="25"/><circle cx="140" cy="135" r="25"/><circle cx="360" cy="135" r="25"/><circle cx="65" cy="230" r="25"/></g>
-        <g fill="white" font-size="17" font-weight="bold" text-anchor="middle"><text x="250" y="46">30</text><text x="140" y="141">20</text><text x="360" y="141">40</text><text x="65" y="236">10</text></g>
-        <g fill="#17332a" font-size="14" font-weight="600"><text x="284" y="45">H = 2</text><text x="174" y="140">H = 1</text><text x="394" y="140">H = 0</text><text x="99" y="235">H = 0</text></g>
-        <g fill="#1768ac" font-size="13"><text x="135" y="75">1ª aresta</text><text x="20" y="169">2ª aresta</text></g>
-      </svg>
-      <p class="hint">O caminho azul (30 → 20 → 10) é o maior caminho da raiz até uma folha.</p>
-      <div class="formula">H(n) = 1 + máx(H(esquerda), H(direita))</div>
-      <div class="learn-height-steps">
-        <p><strong>Nós 10 e 40 — folhas:</strong> não possuem filhos; as duas subárvores têm altura −1.<br><span class="learn-equation">H(10) = H(40) = 1 + máx(−1, −1) = 0</span></p>
-        <p><strong>Nó 20:</strong> seu filho esquerdo tem altura 0 e a subárvore direita está vazia.<br><span class="learn-equation">H(20) = 1 + máx(0, −1) = 1</span></p>
-        <p><strong>Nó 30 — raiz:</strong> a subárvore esquerda tem altura 1 e a direita, altura 0.<br><span class="learn-equation">H(30) = 1 + máx(1, 0) = 2</span></p>
-      </div>
-      <p class="hint">Calculamos as alturas de baixo para cima, começando pelas folhas.</p>
+    
+<h3>Fator de balanceamento</h3>
+
+<p>
+  O fator de balanceamento (FB) é a diferença entre as alturas
+  das subárvores esquerda e direita de um nó.
+</p>
+
+<div class="formula">
+  FB = altura(esquerda) − altura(direita)
+</div>
+
+<svg role="img"
+     aria-label="Árvore de raiz 30, subárvore esquerda de altura 1 e direita de altura 0. Fator de balanceamento da raiz igual a mais 1."
+     viewBox="0 0 500 250">
+
+  <!-- Ligações -->
+  <g stroke="#81978b" stroke-width="2.5">
+    <line x1="250" y1="40" x2="140" y2="130"/>
+    <line x1="250" y1="40" x2="360" y2="130"/>
+    <line x1="140" y1="130" x2="65" y2="215"/>
+  </g>
+
+  <!-- Nós -->
+  <g fill="#176345">
+    <circle cx="250" cy="40" r="25"/>
+    <circle cx="140" cy="130" r="25"/>
+    <circle cx="360" cy="130" r="25"/>
+    <circle cx="65" cy="215" r="25"/>
+  </g>
+
+  <!-- Valores dos nós -->
+  <g fill="white" font-size="17" font-weight="bold"
+     text-anchor="middle">
+    <text x="250" y="46">30</text>
+    <text x="140" y="136">20</text>
+    <text x="360" y="136">40</text>
+    <text x="65" y="221">10</text>
+  </g>
+
+  <!-- Alturas das subárvores -->
+  <g fill="#1768ac" font-size="15" font-weight="600">
+    <text x="85" y="90">H = 1</text>
+    <text x="365" y="90">H = 0</text>
+  </g>
+
+  <!-- Fator de balanceamento da raiz -->
+  <text x="285" y="45" fill="#176345"
+        font-size="16" font-weight="bold">
+    FB = +1
+  </text>
+
+</svg>
+
+<p>
+  A subárvore esquerda do nó 30 possui altura 1,
+  enquanto a direita possui altura 0.
+</p>
+
+<div class="formula">
+  FB(30) = 1 − 0 = +1
+</div>
+
+<p style="color: #176345; text-align: center;">
+  <strong>✓ Nó balanceado</strong>
+</p>
+
+<div class="grid">
+
+  <div class="tile">
+    <h3 style="color: #176345;">Balanceado</h3>
+    <strong>FB = −1, 0 ou +1</strong>
+    <p>Não necessita de rotação.</p>
+  </div>
+
+  <div class="tile" style="background: #faefef;">
+    <h3 style="color: #a52828;">Desbalanceado</h3>
+    <strong>|FB| maior que 1</strong>
+    <p>Necessita de correção.</p>
+  </div>
+
+</div>
+
+<details class="tile" style="margin: 20px 0;">
+
+  <summary style="cursor: pointer; font-weight: bold;">
+    Precisa revisar o cálculo da altura?
+  </summary>
+
+  <p>
+    A altura de um nó corresponde ao número de arestas
+    do maior caminho entre esse nó e uma folha.
+  </p>
+
+  <div class="grid">
+
+    <div class="tile" style="background: white;">
+      <strong>Subárvore vazia</strong>
+      <p>Altura = −1</p>
     </div>
-    <h3>
-     Fator de balanceamento
-    </h3>
-    <div class="formula">
-     FB = altura(esquerda) − altura(direita)
+
+    <div class="tile" style="background: white;">
+      <strong>Nó folha</strong>
+      <p>Altura = 0</p>
     </div>
-    <svg aria-label="Raiz 20 com filhos 10 e 30; todos têm fator zero" id="intro" role="img" viewBox="0 0 600 240">
-    </svg>
-    <p>
-     Na árvore acima, as duas subárvores da raiz têm altura 0. Logo, FB(20) = 0 − 0 = 0.
-    </p>
+
+  </div>
+
+  <p>Para os demais nós, utilizamos:</p>
+
+  <div class="formula">
+    H(n) = 1 + máx(H(esquerda), H(direita))
+  </div>
+
+  <svg role="img"
+       aria-label="Árvore com nó 30 de altura 2, nó 20 de altura 1 e nós 10 e 40 de altura 0."
+       viewBox="0 0 500 250">
+
+    <g stroke="#81978b" stroke-width="2.5">
+      <line x1="250" y1="40" x2="140" y2="130"/>
+      <line x1="250" y1="40" x2="360" y2="130"/>
+      <line x1="140" y1="130" x2="65" y2="215"/>
+    </g>
+
+    <g fill="#176345">
+      <circle cx="250" cy="40" r="25"/>
+      <circle cx="140" cy="130" r="25"/>
+      <circle cx="360" cy="130" r="25"/>
+      <circle cx="65" cy="215" r="25"/>
+    </g>
+
+    <g fill="white" font-size="17" font-weight="bold"
+       text-anchor="middle">
+      <text x="250" y="46">30</text>
+      <text x="140" y="136">20</text>
+      <text x="360" y="136">40</text>
+      <text x="65" y="221">10</text>
+    </g>
+
+    <g fill="#1768ac" font-size="15" font-weight="600">
+      <text x="285" y="45">H = 2</text>
+      <text x="175" y="135">H = 1</text>
+      <text x="395" y="135">H = 0</text>
+      <text x="100" y="220">H = 0</text>
+    </g>
+
+  </svg>
+
+  <p><strong>Exemplo: cálculo da altura do nó 20</strong></p>
+
+  <div class="formula">
+    H(20) = 1 + máx(0, −1) = 1
+  </div>
+
+  <p class="hint">
+    O cálculo é realizado das folhas em direção à raiz.
+  </p>
+
+</details>
+
     <h3>
      Por que realizar rotações?
     </h3>
@@ -215,8 +343,8 @@
    </section>
    <section hidden id="practice">
     <h2>Pratique seu conhecimento</h2>
-    <p>Resolva 10 desafios de altura, fator de balanceamento e rotações. Observe a árvore e escolha uma resposta. Após responder, confira a explicação matemática.</p>
-    <div class="practice-progress"><span id="score"></span><progress id="quiz-progress" value="0" max="10" aria-label="Questões respondidas"></progress></div>
+    <p>Resolva 8 desafios de fator de balanceamento e rotações. Observe a árvore e escolha uma resposta. Após responder, confira a explicação matemática.</p>
+    <div class="practice-progress"><span id="score"></span><progress id="quiz-progress" value="0" max="8" aria-label="Questões respondidas"></progress></div>
     <div id="quiz-content">
       <p id="quiz-topic" class="practice-topic"></p>
       <h3 id="question" tabindex="-1"></h3>
